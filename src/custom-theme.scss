@@ -1,0 +1,36 @@
+@use '@angular/material' as mat;
+
+@use './_theme-colors-option-blue' as custom-blue-palette;
+@use './_theme-colors-option-purple' as custom-purple-palette;
+
+
+// 1. Define both themes
+$blue-theme: mat.define-theme((
+ color: (
+   theme-type: light,
+   primary: custom-blue-palette.$primary-palette,
+ ),
+ typography: (use-system-variables: true)
+));
+
+$purple-theme: mat.define-theme((
+ color: (
+   theme-type: light,
+   primary: custom-purple-palette.$primary-palette,
+ ),
+ typography: (use-system-variables: true)
+));
+
+// 2. Apply Blue theme by default to the root
+:root {
+ @include mat.all-component-themes($blue-theme);
+ @include mat.system-level-colors($blue-theme);
+ @include mat.system-level-typography($blue-theme);
+}
+
+// 4. Apply Purple Theme when the class is active
+html.purple-theme {
+  @include mat.all-component-colors($purple-theme);
+  @include mat.system-level-colors($purple-theme);
+  @include mat.system-level-typography($purple-theme);
+}

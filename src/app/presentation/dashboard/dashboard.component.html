@@ -1,0 +1,118 @@
+<!-- Top toolbar -->
+<mat-toolbar class="custom-toolbar">
+  <span>Daily Task Tracker</span>
+
+  <span class="pending-count">
+    ({{ taskService.pendingTasksCount() }} pendientes)
+  </span>
+
+  <span class="spacer"></span> <!-- Pushes the actions to the right -->
+
+  <!-- Button to switch the color palette -->
+  <button mat-icon-button (click)="toggleTheme()" title="Change Palette">
+    <mat-icon>palette</mat-icon>
+  </button>
+
+  <button mat-button (click)="authService.logout()">
+    <mat-icon>logout</mat-icon>
+    Cerrar Sesión
+  </button>
+</mat-toolbar>
+
+<div class="dashboard-container">
+
+  <!-- Main title -->
+  <h1>Tasks</h1>
+
+  <!-- Main grid container -->
+  <div class="dashboard-grid">
+
+    <!-- LEFT COLUMN: Task lists -->
+    <div class="tasks-section">
+
+      <!-- Sub-column: Pending tasks -->
+      <div class="task-column pending-column">
+        <h2>Pending Tasks</h2>
+        <div class="task-list">
+          @for (task of taskService.tasks(); track task.id) {
+          @if (!task.completed) {
+          <mat-card class="task-card">
+            <mat-card-content class="task-content">
+              <div class="task-info-wrapper">
+                <mat-checkbox [checked]="task.completed" (change)="taskService.toggleTask(task.id)"></mat-checkbox>
+                <div class="task-info">
+                  <h3>{{ task.title }}</h3>
+                  <p>{{ task.description }}</p>
+                </div>
+              </div>
+              <button mat-icon-button class="delete-btn" (click)="taskService.deleteTask(task.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </mat-card-content>
+          </mat-card>
+          }
+          } @empty {
+          <p class="empty-msg">No pending tasks.</p>
+          }
+        </div>
+      </div>
+
+      <!-- Sub-column: Completed tasks -->
+      <div class="task-column">
+        <h2>Completed Tasks</h2>
+        <div class="task-list">
+          @for (task of taskService.tasks(); track task.id) {
+          @if (task.completed) {
+          <mat-card class="task-card">
+            <mat-card-content class="task-content">
+              <div class="task-info-wrapper">
+                <mat-checkbox [checked]="task.completed" (change)="taskService.toggleTask(task.id)"></mat-checkbox>
+                <div>
+                  <h3 class="completed">{{ task.title }}</h3>
+                  <p>{{ task.description }}</p>
+                </div>
+              </div>
+              <button mat-icon-button class="delete-btn" (click)="taskService.deleteTask(task.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </mat-card-content>
+          </mat-card>
+          }
+          } @empty {
+          <p class="empty-msg">No completed tasks.</p>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: New task form -->
+    <div class="form-section">
+      <mat-card class="add-task-card">
+        <mat-card-header>
+          <mat-card-title>New Task</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="taskForm" (ngSubmit)="onAddTask()" class="add-task-form">
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Task title</mat-label>
+              <input matInput formControlName="title" placeholder="E.g. Finish the project">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description (optional)</mat-label>
+              <input matInput formControlName="description" placeholder="Task details...">
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit" [disabled]="taskForm.invalid" class="full-width">
+              <mat-icon>add</mat-icon> Add Task
+            </button>
+
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+  </div>
+</div>
