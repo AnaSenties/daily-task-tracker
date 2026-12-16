@@ -1,59 +1,61 @@
-# TaskManagerApp
+# Daily Task Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+A responsive task management app built with Angular 17+ and Angular Material, focused on Clean Architecture, modern Angular features (Signals, Standalone Components), and a polished UX.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Authentication:** Simulated JWT login with functional route guards.
+- **CRUD Tasks:** Create, read, update (toggle status), and delete tasks.
+- **Reactive State:** Angular `Signals` and `Computed Signals` for state management.
+- **Responsive Layout:** CSS Grid 3-column dashboard that stacks on mobile.
+- **Custom Theming:** Two Material 3 color palettes with a live theme switcher.
+- **Unit Testing:** Service tests with Jasmine and Karma.
+- **DevOps:** Multi-stage Docker build and GitHub Actions CI pipeline.
+
+## Tech Stack
+
+- Angular (Standalone Components, lazy loading)
+- TypeScript
+- Angular Material (Theming, Design Tokens)
+- SCSS (Sass)
+- Jasmine & Karma
+- Docker
+- GitHub Actions (CI)
+
+## Architecture
+
+The project follows a modular structure inspired by Clean Architecture:
+
+- `core/` — guards, models, and global services (`AuthService`).
+- `data/` — data services (`TaskService`).
+- `presentation/` — UI components (`LoginComponent`, `DashboardComponent`).
+
+## Getting Started
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Running Tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Docker
 
 ```bash
-ng e2e
+docker build -t task-manager-app .
+docker run -d -p 8080:80 task-manager-app
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Open `http://localhost:8080`.
 
-## Additional Resources
+## Author
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Ana Senties**
+- LinkedIn: https://linkedin.com/in/ana-senties-bb8753146
+- GitHub: https://github.com/anassenties
