@@ -129,6 +129,7 @@ h1 {
 .form-section {
   position: sticky; /* Keeps the form pinned while scrolling */
   top: 24px;
+  align-self: start;
 }
 
 .add-task-card {
@@ -163,6 +164,30 @@ h1 {
     position: static; /* Remove sticky on mobile */
     order: -1; /* Move the form above the tasks on mobile */
     margin-bottom: 24px;
+  }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 600px) {
+  /* Hide the pending counter on very small screens */
+  .pending-count {
+    display: none;
+  }
+
+  /* Reduce title size to avoid overflow */
+  .app-title {
+    font-size: 16px;
+  }
+
+  /* Reduce horizontal padding and spacing in the toolbar */
+  mat-toolbar.custom-toolbar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  /* Remove extra margin from icon buttons */
+  mat-toolbar button {
+    margin-left: 0;
   }
 }
 

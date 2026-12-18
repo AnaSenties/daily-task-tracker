@@ -3,7 +3,7 @@
   <span>Daily Task Tracker</span>
 
   <span class="pending-count">
-    ({{ taskService.pendingTasksCount() }} pendientes)
+    ({{ taskService.pendingTasksCount() }} pending)
   </span>
 
   <span class="spacer"></span> <!-- Pushes the actions to the right -->
@@ -15,7 +15,6 @@
 
   <button mat-button (click)="authService.logout()">
     <mat-icon>logout</mat-icon>
-    Cerrar Sesión
   </button>
 </mat-toolbar>
 
